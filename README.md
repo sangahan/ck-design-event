@@ -6,7 +6,7 @@
 
 | 스킬 | 설명 |
 |---|---|
-| `ck-event-structure-maker` | 신규 타입 이벤트(기존 이벤트 복제가 안 되는 이벤트, 예: 빛의 탐험 `RoadGachaEvent`)의 데이터 구조 제안 구글 시트를 실버전으로 정비합니다. 기획서 요소 점검, 개발 용어 변수, 신규 시트·컬럼, ID 규칙, Requirement·Enum 리스트를 정리하고, 사용자가 고친 시트 기준으로 규칙을 다시 맞춥니다. |
+| `ck-eventdraft-maker` | 신규 타입 이벤트(기존 이벤트 복제가 안 되는 이벤트, 예: 빛의 탐험 `RoadGachaEvent`)의 데이터 구조 제안 구글 시트를 실버전으로 정비합니다. 기획서 요소 점검, 개발 용어 변수, 신규 시트·컬럼, ID 규칙, Requirement·Enum 리스트를 정리하고, 사용자가 고친 시트 기준으로 규칙을 다시 맞춥니다. |
 
 ## 가이드
 
@@ -17,11 +17,14 @@
 ## 사용 방법 (Claude Code)
 
 1. 이 저장소를 받습니다.
+   ```
+   git clone https://github.com/sangahan/ck-design-event.git
+   ```
 2. 저장소 폴더에서 Claude Code를 엽니다. `.claude/skills/` 안의 스킬이 자동으로 인식됩니다.
 3. 사용 전에 `git pull`로 최신 스킬을 받습니다.
 4. 구조 시트 링크와 기획서를 주고 요청합니다.
    ```
-   ck-event-structure-maker 스킬로 [구글 시트 링크] 데이터 구조 시트를 실버전으로 정비해줘
+   ck-eventdraft-maker 스킬로 [구글 시트 링크] 데이터 구조 시트를 실버전으로 정비해줘
    ```
 
 ## 필요한 준비

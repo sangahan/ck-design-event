@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 스킬·문서 흐름
 
 - `guides/{빌드}_이벤트타입별_데이터가이드.md`: 빌드 담당 이벤트를 타입별로 정리. 복제형 이벤트(레퍼런스 행을 ID 치환)는 여기 방법대로 작업한다.
-- `ck-event-structure-maker`: 복제가 안 되는 신규 타입 이벤트의 구조 제안 구글 시트를 정비한다. 규칙은 `references/structure_rules.md`, 변경 이력은 `references/feedback_log.md`.
+- `ck-eventdraft-maker`: 복제가 안 되는 신규 타입 이벤트의 구조 제안 구글 시트를 정비한다. 규칙은 `references/structure_rules.md`, 변경 이력은 `references/feedback_log.md`.
 - 일반 데이터 초안 생성·개발 관점 리뷰는 `ck-patch-data-4` 저장소의 `data-proposal-draft` / `data-proposal-review` 스킬이 맡는다.
 
 ## 외부 인터페이스
