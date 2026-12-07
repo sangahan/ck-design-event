@@ -100,6 +100,7 @@ NOTES = [
     ("(h) 타이틀 퍼즐", "2026 타이틀 컷씬, 컷씬 해금 아이템, 액자 문구가 없어서 5주년 것을 그대로 넣었다. 기록의탑(StoryRecordGroup/StoryRecord)과 CutsceneData는 만들지 않았다(시나리오 담당)."),
     ("(i) 선물상자 쌓기", "스탬프 10개 = 5층(스탬프 2개마다 1층). 기획서 안에 3층/스탬프 6개 표기가 섞여 있어서 5층 기준으로 만들었다. [이벤트_6주년_선물상자쌓기] = 스탬프 미션 _01~_10 + 전체 달성 _11(ClearCount_EventMission 10, IsKeyReward=1, DoNotCountForClearRequirement=1, 데코 1개, 임시 [데코_2주년케이크들개탑]). 층 자체에는 보상 행이 없다. 층수(달성 스탬프 ÷ 2)와 홀 중앙 선물상자 단계(받침/1~5층/토퍼)는 데이터 없이 진행도로 표시하는지 개발 확인."),
     ("(b) 홀 일일 출석 주화", "2026-12-07 확정: 층수에 따라 일일 주화가 늘어나는 스펙은 없앴다. 3·4주년 방식으로 [이벤트_6주년_페스티벌_홀] CustomEvent 1행([이벤트_6주년_페스티벌_홀_01]: Attendance 1, isDailyMission=1, DoNotAutoClearDailyMission=1, [6주년_이벤트코인] 100개, 홀 숏컷)만 넣었다. 수량 100은 3·4주년과 같다. 기획서의 층별 주화 문구(10+층×10, 최대 60)는 수정이 필요하다."),
+    ("문구 반영", "이벤트 문구 시트(마일스톤 탭 'Neon빌드 (6주년)', 'Neon빌드 (루틴)')에서 스토리 파트 검토 문구가 있으면 그것을, 없으면 기획 초안 문구를 넣었다(이번에는 모두 기획 초안). 상세와 반영하지 못한 문구는 '문구 반영' 시트. 자리표시(000 코인, 수식어, 00000)가 남은 칸은 분홍. 홀 NPC 화자 변경(석류마을 쿠키→블루베리맛 쿠키, 두리안 스태프→분홍 곰젤리, 청사과 캔디애플→스킨ver 타임쉐도우)은 대사만 바꿨고 NPC ID는 그대로다."),
     ("(n) 하우징", "하우징 RequirementType은 담당자가 만든다. 그전까지 쿠키톡 가이드 미션 조건을 임시로 넣었다(분홍). 기간은 레퍼런스대로 ##kingdom_end##."),
     ("신규 리소스 키", "neon_6th_main_map, neon_6th_main_map_button_icon_01~07, neon_6th_coin_dailymission_icon_01~10, neon_6th_puzzle_thumbnail_1~13, neon_6th_anniversary_event, neon_6th_remind, neon_daily_attendance_01, neon_collect_item_01, neon_6th_anniversary_cake, neon_housing_guide, beginner_mini_pass, return_mini_pass, neon_mini_pass_level_icon_point → 아트 리소스가 준비됐는지 확인한다."),
     ("확인 권장", "(j) 대장간 보상 [아바타_렌즈_색상_43](5주년 그대로) · (g) 픽업 쿠키 구성과 천장 150회(기획서 100회?) · (c) 신규 획득처(쿠토체스·보스러시)는 미반영, 5주년 10종 유지 · 홀 NPC에 선물상자 이벤트 연결 · 빌드 네비게이터(Navigator) 미연결 · 상점 시작일 2027-01-11(neon1 직전 월요일)."),
@@ -118,6 +119,22 @@ ws2.cell(r, 1, "4. 임시 ID 셀 위치 (전체)").font = SEC
 table(ws2, r + 1, ["이벤트", "파일", "시트", "행", "컬럼", "현재 값", "교체 내용"], sorted(cells, key=lambda x: (okey(x[0]), x[1], x[2], x[3])), None)
 widths(ws2, [16, 40, 46, 22, 30, 60, 50])
 ws2.column_dimensions["B"].width = 40
+# ---------------- sheet 3: 문구 반영 ----------------
+if P.get("texts"):
+    ws3 = wb.create_sheet("문구 반영")
+    ws3.cell(1, 1, "이벤트 문구 반영 내역").font = Font(bold=True, size=14)
+    ws3.cell(2, 1, "출처: [이벤트] 킹덤 이벤트문구 검토 및 관리 시트 (https://docs.google.com/spreadsheets/d/1UXglVu9NZqQed0x5_G74BjfM4Sw5uSQQATlkNRFoGH8). "
+                   "규칙: '스토리 파트 검토 문구'가 있으면 그것, 없으면 '기획 초안 문구'. 이번에는 스토리 검토 칸이 모두 비어 있어 기획 초안을 사용했다. 스토리 검토가 채워지면 다시 반영한다.")
+    rowsT, fillsT = [], []
+    for t in sorted(P["texts"], key=lambda t: okey(t["label"])):
+        rowsT.append([t["label"], t["where"], t["src"], f'{t["file"]}_clude.xlsx', t["sheet"], t["key"], t["col"], t["old"], t["new"], "변경" if t["changed"] else "동일", t["note"]])
+        fillsT.append(PINK if re.search(r"000|수식어|설명설명|청사과", t["new"]) else (YEL if t["changed"] else None))
+    ws3.cell(4, 1, "1. 반영한 문구 (노랑 = 바뀐 칸, 분홍 = 자리표시 문구라 교체 필요)").font = SEC
+    r3 = table(ws3, 5, ["이벤트", "시트 위치", "기준", "파일", "시트", "대상 행", "컬럼", "이전 값", "반영 값", "결과", "메모"], rowsT, fillsT)
+    ws3.cell(r3, 1, "2. 반영하지 못한 문구").font = SEC
+    table(ws3, r3 + 1, ["시트 위치", "구분", "문구", "사유 / 할 일"], [list(x) for x in P.get("texts_unapplied", [])])
+    widths(ws3, [22, 26, 10, 22, 22, 30, 20, 40, 40, 8, 50])
+
 path = os.path.join(OUT, f"{STAMP}_작업브리핑.xlsx")
 wb.save(path)
 print(path, "summary", len(srows), "cells", len(cells), "groups", len(groups))

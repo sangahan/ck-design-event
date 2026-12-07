@@ -25,6 +25,27 @@ description: 쿠키런 킹덤 복제형 이벤트(작년/지난 빌드 이벤트
 - `_clude.xlsx`는 이름이 `Data.xlsx`로 끝나지 않아서 패처가 읽지 않는다. 작업 폴더는 `.git/info/exclude`에 `protobuf/*_이벤트파일/`를 넣어 git에 나타나지 않게 한다. 커밋하지 않는다.
 - `text/`는 만들지 않는다. 원본 `protobuf/`와 `text/`는 작업 전후 모두 clean이어야 한다(`git status`로 확인).
 
+## 이벤트 문구 (2026-12-07 추가)
+
+문구는 구글 시트 **[이벤트] 킹덤 이벤트문구 검토 및 관리 시트**를 따른다.
+https://docs.google.com/spreadsheets/d/1UXglVu9NZqQed0x5_G74BjfM4Sw5uSQQATlkNRFoGH8
+- 마일스톤마다 탭이 따로 있다(예: `Neon빌드 (6주년)`, `Neon빌드 (루틴)`). 이번 빌드 탭을 모두 읽는다. 시트를 읽기 전에 `anthropic-skills:google-workspace` 스킬을 로드하고, 읽기만 한다.
+- **기준:** "스토리 파트 검토 문구"가 채워져 있으면 그것을 쓴다. 비어 있으면(`-`, 공백) "기획 초안 문구"를 쓴다. 아이템은 "작성 완료된 아이템 이름/디스크립션 가져오기" 칸을 쓴다. 스토리 칸이 나중에 채워지면 다시 반영한다.
+- **데이터 위치** (5주년 탭과 데이터를 대조해 확인):
+
+  | 시트 구역 | 데이터 |
+  |---|---|
+  | 이벤트 title | EventInfo `Name`(줄바꿈은 공백), `NameForMultiline`(줄바꿈은 `\n`). 뽑기는 GachaShopGroup `GachaTabName`/`GroupName` |
+  | 이벤트 desc1 / desc2 | EventInfo `EventSummary` / `EventDescription`(desc2가 `-`이면 둘 다 desc1). 홀 desc1은 홀 CustomEvent 일일 미션 `MissionDescription` |
+  | 이벤트 아이템 | ItemData Item `Name`, `NameForMultiline`, `ShopNameForMultiline`, `Description` |
+  | 칭호 / 프로필 | 해당 칭호·프로필 아이템의 `Name` 계열 |
+  | NPC 대사 | 기본 대사 = AnniversaryHallNpcInfo `CharacterTouchDialog`, 컨텐츠 대사 = EventDialog `RandomEventDialog`(기존 줄바꿈 위치 유지) |
+  | 대장간 대사 | EventDialog `RandomEventDialog` |
+- 문구 목록은 `scripts/texts.py`(시트 위치, 기준 칸, 대상 행, 값, 메모)에 적고, `plan.py`가 적용한다. 자리표시(`000`, `수식어`, 이전 시즌 표현)가 남은 칸은 분홍으로 표시한다.
+- 데이터 위치가 없는 문구(배너·이미지 문구), 대상 아이템이 아직 없는 문구(임시 ID로 대신한 칭호·프로필·선택상자)는 넣지 않고 `UNAPPLIED`에 사유와 함께 남긴다.
+- 화자가 바뀐 NPC 대사는 대사만 바꾸고, NPC ID를 교체해야 한다고 메모한다.
+- 브리핑에 `문구 반영` 시트를 만든다: 반영한 문구(이전 값 → 반영 값, 노랑 = 변경, 분홍 = 자리표시)와 반영하지 못한 문구.
+
 ## 사전 준비
 - `ck-patch-data-4/AGENTS.md`, `protobuf/_DESIGN/patcher_excel_data_format_guide.md`, `scripts/data-maintenance.md`를 읽는다.
 - 이벤트 타입별 작업 방법: `ck-design-event/guides/` 문서.

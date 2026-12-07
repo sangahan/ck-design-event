@@ -226,8 +226,8 @@
 
 ## 4. 작업 결과 (2026-12-07, ck-patch-data-4 `_clude` 사본 · 원본 미수정)
 
-> **작업 위치:** `ck-patch-data-4/protobuf/20261207_1356_이벤트파일/`의 `<원본명>_clude.xlsx` 14개 (git exclude, 커밋 안 함). 원본 `protobuf/`·`text/`는 수정하지 않았다.
-> 작업 시트탭·추가 행 = 노란색, 임시 ID 셀 = 분홍+굵게. **기준 목록은 같은 폴더의 `20261207_1356_작업브리핑.xlsx`** (작업내역: 추가 행 번호 / 임시ID_주의사항: 임시 ID 51종·223셀, 주의사항, 재사용 리소스 키). 아래 4-2는 요약이다.
+> **작업 위치:** `ck-patch-data-4/protobuf/20261207_1408_이벤트파일/`의 `<원본명>_clude.xlsx` 14개 (git exclude, 커밋 안 함). 원본 `protobuf/`·`text/`는 수정하지 않았다.
+> 작업 시트탭·추가 행 = 노란색, 임시 ID 셀 = 분홍+굵게. **기준 목록은 같은 폴더의 `20261207_1408_작업브리핑.xlsx`** (작업내역: 추가 행 번호 / 임시ID_주의사항: 임시 ID 51종·223셀, 주의사항, 재사용 리소스 키). 아래 4-2는 요약이다.
 
 ### 4-1. 반영 범위
 - 새 행 588개 + 기존 행 3개 수정, 워크북 14개: EventData, ItemData, RewardData, HotTimeData, EventMinigameData, EventGachaData, ItemShopData, GachaShopData, ContentsUnlockData, TradingData, MailData, AdvertisementData, ReservedIdData, BeascuitData
@@ -284,3 +284,12 @@ A 직접 추가: `[6주년_이벤트코인]`, `[수집아이템_타임쉐도우�
 | 19 | j BeascuitAttribute | `SixthAnniversary` (Enum 미등록) | 담당자 Enum 추가 후 유효 |
 
 확인 권장: j 대장간 보상 `[아바타_렌즈_색상_43]`(5주년 그대로), g 뽑기 픽업 쿠키 구성·천장 150, 아이템 아이콘 `icon_anniversary_coin_5th`(주화 신규 아이콘 요청 중), 신규 리소스 키(`neon_6th_*`, `neon_collect_item_01`, `neon_daily_attendance_01`, `beginner_mini_pass`, `return_mini_pass`, `neon_mini_pass_level_icon_point`, `neon_housing_guide`, `neon_6th_anniversary_cake`), 홀 NPC에 선물상자 이벤트 연결, 빌드 네비게이터(Navigator) 미연결
+
+### 4-3. 이벤트 문구 반영 (2026-12-07)
+- 출처: [이벤트] 킹덤 이벤트문구 검토 및 관리 시트 (https://docs.google.com/spreadsheets/d/1UXglVu9NZqQed0x5_G74BjfM4Sw5uSQQATlkNRFoGH8), 탭 `Neon빌드 (6주년)`, `Neon빌드 (루틴)`
+- 기준: 스토리 파트 검토 문구 → 없으면 기획 초안 문구. 현재 스토리 칸이 비어 있어 **모두 기획 초안**으로 반영 → 스토리 검토 후 다시 반영 필요
+- 반영: 이벤트 title/desc(c 코인, d 주사위, e 룰렛, g 뽑기 탭명, h 전시회, j 대장간, k 추억회상, i 선물상자, l·m 패스, n 하우징), 홀 미션 문구, 아이템 4종 이름·설명, 홀 NPC 대사 15줄, 대장간 대사 2줄 (66칸 중 33칸 변경). 5주년 '청사과 코인' 치환으로 생긴 조사 오류(주화으로/주화을)도 정리됨
+- 자리표시 남음(분홍): 주화 이름 `000 코인`, 주화 설명 '수식어·청사과 코인', 수집품 `00000`, 주사위 설명 '청사과 요정 쿠키'
+- 미반영: '6주년 기념 감사 이벤트'·홀 title '다함께 즐겨요!…'·뽑기 desc(데이터 위치 없음, 배너 문구로 추정), 칭호 3종·프로필·6주년 비스킷 선택상자(대상 아이템 없음, 임시 ID 사용 중), 대장간 3번째 대사(데이터 행 없음)
+- NPC 화자 변경(석류마을 쿠키→블루베리맛 쿠키, 두리안 스태프→분홍 곰젤리, 청사과 캔디애플→스킨ver 타임쉐도우): 대사만 바꿈, NPC ID 교체 필요
+- 상세: `20261207_1408_작업브리핑.xlsx` › `문구 반영` 시트

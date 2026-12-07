@@ -303,6 +303,24 @@ for key, name, passive, trig in (("신규", "새싹 패스", "[보상핫타임_�
     ov("Item", {"Name": f"{name} 미션 포인트", "NameForMultiline": f"{name} 미션 포인트", "ShopNameForMultiline": f"{name} 미션 포인트",
                 "Description": f"{name}의 다양한 미션을 완수하면 얻을 수 있는 포인트. 잔뜩 모아서 단계별 보상을 얻어보자!"}, Id=f"[{key}패스포인트]")
 
+# ---------------- event texts from the text review sheet (texts.py) ----------------
+sys.path.insert(0, EV)
+from texts import TEXTS, UNAPPLIED
+TEXT_LOG = []
+TEXT_PH = re.compile(r"000|수식어|설명설명|청사과")
+for label, where, srccol, f, s, match, sets, note in TEXTS:
+    hit = [p for p in plan if p["file"] == f and p["sheet"] == s and all(norm(p["new_row"].get(k, "")) == norm(v) for k, v in match.items())]
+    assert len(hit) == 1, (where, f, s, match, len(hit))
+    p = hit[0]
+    for c, v in sets.items():
+        old = p["new_row"].get(c, "")
+        if old != v:
+            p["new_row"][c] = v
+        TEXT_LOG.append(dict(label=label, where=where, src=srccol, file=f, sheet=s, key=next(iter(match.values())), col=c, old=old, new=v,
+                             changed=old != v, note=note or ""))
+        if TEXT_PH.search(v):
+            p.setdefault("text_pink", {})[c] = f"문구 미확정 → {note or '스토리 확정 문구로 교체'}"
+
 # ---------------- modify existing rows (annual shared rows) ----------------
 MODIFY = [
     dict(file="AdvertisementData", sheet="Advertisement", match={"Id": "[광고_3주년_룰렛돌리기토큰]"},
@@ -409,6 +427,7 @@ for p in plan:
             for c in ("EventMissionClearRequirementTypes", "EventMissionClearRequirementValues", "MissionDescription"):
                 if c in nr:
                     pink[c] = why
+    pink.update(p.get("text_pink", {}))
     p["pink"] = pink
     if p.get("label0"):
         p["label"] = p["label0"]
@@ -422,5 +441,5 @@ for p in plan:
     else:
         p["label"] = "기타"
 json.dump({"append": [{k: p[k] for k in ("src", "file", "sheet", "rec", "owner", "src_row", "new_row", "pink", "label")} for p in plan],
-           "modify": MODIFY}, open(EV + "plan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+           "modify": MODIFY, "texts": TEXT_LOG, "texts_unapplied": UNAPPLIED}, open(EV + "plan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print("pink cells:", sum(len(p["pink"]) for p in plan), Counter(p["label"] for p in plan))
