@@ -267,7 +267,7 @@
 | EventData.EventInfo | 기존 | `EventType=RoadGachaEvent`, 재화 `[전리품용활동포인트07]`, 환급 `[이벤트_전용아이템환전_공용]` |
 | EventData.EventSchedule | 기존 | `[neon1_빛의탐험_세인트솔트]`, `##neon1_start_after_30m##` ~ `##neon2_end##` |
 | EventGachaData.RoadGachaEventInfo | **신규** | 이벤트 1행: `PointItemId`, `DailyPointLimit`(4,000), `CookieCharacterId`, `BoardRowCount`(3), `VisibleColumnCount`(7), `CookieColumnIndex`(3), `GuaranteeGradeColumnCount`(`RoadGachaTileGrade.Legendary, 15`), `AutoExplorePriorityTypes` |
-| EventGachaData.RoadGachaTileRate | **신규** | 칸 등급별 `Weight` (Common 60 / Rare 25 / Epic 12 / Legendary 1 / Mystery 5) |
+| EventGachaData.RoadGachaTileRate | **신규** | 칸 등급별 `Weight` (Common 60 / Rare 25 / Epic 12 / Legendary 1 / Mystery 10) |
 | EventGachaData.RoadGachaObject | **신규** | 등급×종류(Monster/Obstacle/TreasureChest) 오브젝트 풀 (장애물은 일반 · 고급만, 고급 장애물이 더 비싸고 보상도 많음. 희귀 · 전설은 몬스터 3 + 보물 상자 1): `Weight`, `MysteryWeight`(? 칸 전용, Weight 옆), `RequirementPointCount`, `HeartCount`(연출용), `RewardChestType`, `RewardIds/RewardCounts`, `IsLootReward` |
 | EventGachaData.RoadGachaLightLevel | **신규** | 빛 범위 Lv.1~3 행: `UnlockRequirementTypes/Values`(`RoadGachaReward_Count_UserState` 10/40), `RevealColumnCount`, `MoveDirectionTypes`, `RevealGradeOnDarkTile`, `TipText` |
 | EventData.EventTaskInfo | 기존 | 포인트 미션 5종 (월드 탐험 100, 보스러시 300, 광산 탐사 1,000, 아레나 200, 열기구 800), 하루 합산 상한은 `DailyPointLimit`. Neon은 레이드가 없어 비스트레이드 대신 보스러시. 수치 기준은 `guides/RoadGachaEvent/` 문서 |
