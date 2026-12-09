@@ -115,7 +115,7 @@
 | EventItemCountSetting | `CountingEventItemId` = 6주년 코인 (누적 획득량 집계용) |
 | CustomEvent | 누적 획득 게이지 미션: `CollectCount_EventItem_UserState`, 값 `[이벤트ID], [코인], 수량`, 최종 보상 칭호 |
 
-- 기획서 획득처: 스태미너 젤리/두툼 스태미너 젤리, 킹덤 아레나, 오늘의 현상수배, 수호의 성전, 소원나무, 곰젤리 열차, 후르츠칸 무역선, **쿠토체스, 보스러시**, 전리품 상자 이벤트 → 신규 획득처(쿠토체스·보스러시)의 RequirementType 존재 여부 확인
+- 기획서 획득처: 스태미너 젤리/두툼 스태미너 젤리, 킹덤 아레나(→ 아케이드 아레나로 교체, 2/3~2/10 킹덤 아레나 시즌 오픈 전), 오늘의 현상수배, 수호의 성전, 소원나무, 곰젤리 열차, 후르츠칸 무역선, **쿠토체스**, 전리품 상자 이벤트 → 신규 획득처(쿠토체스)의 RequirementType 존재 여부 확인. 기획서의 보스러시는 N2 시작이라 N1에 시작하는 코인 모으기에서 뺐다 (2026-12-09, 수호의 성전 단가 150 → 180으로 보전)
 - 칭호: KingdomData.ProfileTitle 신규
 
 ### (d) 6주년 보드게임 – `LaddersAndSlidesEvent`
@@ -270,7 +270,7 @@
 | EventGachaData.RoadGachaTileRate | **신규** | 칸 등급별 `Weight` (Common 60 / Rare 25 / Epic 12 / Legendary 1 / Mystery 10) |
 | EventGachaData.RoadGachaObject | **신규** | 등급×종류(Monster/Obstacle/TreasureChest) 오브젝트 풀 (장애물은 일반 · 고급만, 고급 장애물이 더 비싸고 보상도 많음. 희귀 · 전설은 몬스터 3 + 보물 상자 1): `Weight`, `MysteryWeight`(? 칸 전용, Weight 옆), `RequirementPointCount`, `HeartCount`(연출용), `RewardChestType`, `RewardIds/RewardCounts`, `IsLootReward` |
 | EventGachaData.RoadGachaLightLevel | **신규** | 빛 범위 Lv.1~3 행: `UnlockRequirementTypes/Values`(`RoadGachaReward_Count_UserState` 10/40), `RevealColumnCount`, `MoveDirectionTypes`, `RevealGradeOnDarkTile`, `TipText` |
-| EventData.EventTaskInfo | 기존 | 포인트 미션 5종 (월드 탐험 100, 보스러시 300, 광산 탐사 1,000, 아레나 200, 열기구 800), 하루 합산 상한은 `DailyPointLimit`. Neon은 레이드가 없어 비스트레이드 대신 보스러시. 수치 기준은 `guides/RoadGachaEvent/` 문서 |
+| EventData.EventTaskInfo | 기존 | 포인트 미션 5종 (월드 탐험 100, 오늘의 현상수배 300, 광산 탐사 1,000, 아케이드 아레나 200, 열기구 800), 하루 합산 상한은 `DailyPointLimit`. Neon은 레이드가 없어 비스트레이드 대신 보스러시. 수치 기준은 `guides/RoadGachaEvent/` 문서 |
 | EventGachaData.EventGachaInfo | 기존 | 등급별 `[보상_빛의탐험_세인트솔트_{등급}전리품]` + `[확률표문구_이벤트_빛의탐험_{등급}]` |
 | ItemData / RewardData / ContentsGuideData | 기존 | 포인트 아이템, 등급별 RandomReward 4종, 가이드 |
 
@@ -292,7 +292,7 @@
 | 중 | 6주년 홀 EventType (TimeSpentEvent 유지 여부) | b |
 | 중 | 비스킷 `FifthAnniversary` enum/예약 ID 재사용 vs `SixthAnniversary` 추가 | j |
 | 중 | 특별상점 `ItemShop_6thFestival` 표기 → `ItemShop_Anniversary` 재사용 확정 | f |
-| 낮음 | 코인 획득처 신규(쿠토체스·보스러시) RequirementType 존재 확인 | c |
+| 낮음 | 코인 획득처 신규(쿠토체스) RequirementType 존재 확인 (보스러시는 N2 시작이라 제외) | c |
 | 낮음 | 6주년 종료일 매크로 (`##otl1_end##`) 확인 | 공통 |
 | 낮음 | 추억 회상 웹 URL 관리 위치, 문구(2025→2026) | k |
 | 낮음 | 전용뽑기 천장 수치 (150 vs 100회) | g |
