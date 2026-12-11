@@ -42,6 +42,16 @@ SUB_HOUSE = dict(token=[("이벤트_호감도참여유도_010", "이벤트_하�
                  text=[], res=[("meow_cookie_talk_boosting_event", "neon_housing_guide")],
                  alias={"##meow1_start_after_30m##": "##neon1_start_after_30m##"})
 
+LOOT_TOK = [("이벤트_가챠_전리품_06", "이벤트_빛의탐험_세인트솔트"), ("전리품용활동포인트06", "전리품용활동포인트07"), ("home1_", "neon1_"),
+            ("보상_전리품이벤트06_하급전리품", "보상_빛의탐험_세인트솔트_일반전리품"), ("보상_전리품이벤트06_중급전리품", "보상_빛의탐험_세인트솔트_고급전리품")]
+_LOOT_COMMON = dict(text=[("지하명왕 쿠키의\\n전리품 대작전", "빛의 탐험"), ("지하명왕 쿠키의 전리품 대작전", "빛의 탐험"),
+                          ("정화 포인트를 사용하여 밀려오는 적들을 정화하고 전리품을 획득해보세요!", "탐험 포인트로 어둠 속 길을 밝히고 전리품을 획득해보세요!"),
+                          ("정화포인트를 사용하여 밀려오는 적들을 정화하고 전리품을 획득해보세요!", "탐험 포인트로 어둠 속 길을 밝히고 전리품을 획득해보세요!"),
+                          ("정화 포인트", "탐험 포인트"), ("정화포인트", "탐험 포인트")],
+                    res=[], alias={"##home1_start_after_30m##": "##neon1_start_after_30m##", "##home2_end##": "##neon2_end##"})
+SUB_LOOT = dict(token=LOOT_TOK + [("보상_전리품이벤트06_상급전리품", "보상_빛의탐험_세인트솔트_희귀전리품")], **_LOOT_COMMON)
+SUB_LOOT_LEG = dict(token=LOOT_TOK + [("보상_전리품이벤트06_상급전리품", "보상_빛의탐험_세인트솔트_전설전리품")], **_LOOT_COMMON)
+
 EE = ("EventData", "EventInfo"); ES = ("EventData", "EventSchedule"); CE = ("EventData", "CustomEvent")
 PI = ("EventData", "EventPassInfo"); PM = ("EventData", "EventPassMission")
 MEOW_PASS_MISSIONS = ["01", "02"] + [f"{i:02d}" for i in range(20, 35)]
@@ -81,6 +91,14 @@ SOURCES = [
     # ---- (n) housing guide: cookie-talk guide structure (all-clear + 5 missions) ----
     ("[이벤트_호감도참여유도_010]", {EE, ES, CE}, SUB_HOUSE,
      lambda f, s, r: s != "CustomEvent" or r.get("Order") in ("1", "2", "3", "4", "5", "6")),
+    # ---- (o) light exploration: RoadGacha type absent -> latest gauge-gacha loot event (지하명왕 전리품_06) ----
+    ("[이벤트_가챠_전리품_06]", {EE, ES, CE, ("EventData", "EventTaskInfo"), ("EventGachaData", "EventGachaInfo"),
+                               ("EventGachaData", "GaugeGachaEvent")}, SUB_LOOT, None),
+    ("[전리품용활동포인트06]", {("ItemData", "Item")}, SUB_LOOT, None),
+    ("[보상_전리품이벤트06_하급전리품]", {("RewardData", "RandomReward")}, SUB_LOOT, None),
+    ("[보상_전리품이벤트06_중급전리품]", {("RewardData", "RandomReward")}, SUB_LOOT, None),
+    ("[보상_전리품이벤트06_상급전리품]", {("RewardData", "RandomReward")}, SUB_LOOT, None),
+    ("[보상_전리품이벤트06_상급전리품]", {("RewardData", "RandomReward")}, SUB_LOOT_LEG, None),
 ]
 for key, sub in (("신규", SUB_NEW), ("복귀", SUB_RET)):   # (l)(m) passes
     SOURCES += [
@@ -384,6 +402,8 @@ EVENT_LABEL = {
     "[이벤트뽑기_5주년_프리미엄_확률업]": "(g) 6주년 전용 뽑기", "[이벤트_5주년_타이틀조각모음]": "(h) 6주년 타이틀 퍼즐",
     "[이벤트_섬꾸미기_부쉐엘]": "(i) 6주년 선물상자 쌓기", "[이벤트_5주년_비스킷_대장간]": "(j) 6주년 비스킷 대장간", "[이벤트_5주년_추억회상]": "(k) 6주년 추억 회상",
     "[이벤트_호감도참여유도_010]": "(n) 하우징 가이드",
+    "[이벤트_가챠_전리품_06]": "(o) 빛의 탐험", "[전리품용활동포인트06]": "(o) 빛의 탐험",
+    "[보상_전리품이벤트06_하급전리품]": "(o) 빛의 탐험", "[보상_전리품이벤트06_중급전리품]": "(o) 빛의 탐험", "[보상_전리품이벤트06_상급전리품]": "(o) 빛의 탐험",
 }
 ITEM_SRC = {"[5주년_이벤트코인]", "[수집아이템_캔디애플스킨_5주년]", "[5주년_주사위]", "[5주년_주사위_무료]", "[5주년_룰렛돌리기토큰]", "[쿠키커터_확률업_5주년]",
             "[확정포인트_확률업_5주년]", "[납품권_이벤트_5주년_기간제_apt]", "[보상핫타임_5주년_쿠키하우스생산속도가속]", "[핫타임_5주년_5주년코인획득량증가]"}

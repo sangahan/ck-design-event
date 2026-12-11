@@ -31,6 +31,9 @@ PH = {
     "[칭호_이벤트_6주년누적코인]": ("[칭호_이벤트_5주년누적코인]", "6주년 누적 코인 칭호 (미등록)"),
     "[칭호_이벤트_6주년주사위]": ("[칭호_이벤트_5주년주사위]", "6주년 주사위 완주 칭호 (미등록)"),
     "[데코_6주년선물상자탑]": ("[데코_2주년케이크들개탑]", "6주년 선물상자 탑 데코 (시트: ID 미정)"),
+    "[선별뽑기재화_00000]": ("[선별뽑기재화_시간지기]", "6주년 선별뽑기 재화 (시트 임시 ID, 신규 아이템)"),
+    "[세인트솔트쿠키영혼석]": ("[어둠마녀쿠키영혼석]", "세인트솔트 쿠키 영혼석 (미등록)"),
+    "[선택상자_특별토핑_세인트솔트_10종]": ("[선택상자_특별토핑_명계_10종]", "세인트솔트 특별 토핑 선택상자 10종 (미등록)"),
 }
 # existing ids the sheet itself marks as temporary (keep, pink)
 SHEET_TEMP = {
@@ -41,7 +44,7 @@ SHEET_TEMP = {
     "[아바타_모자_A빌드_5주년_보상_001]": "6주년 아바타 모자", "[아바타_손가방_A빌드_5주년_보상_001]": "6주년 아바타 손가방",
     "[아바타_신발_A빌드_5주년_보상_001]": "6주년 아바타 신발", "[아바타_얼굴장식_A빌드_5주년_보상_001]": "6주년 아바타 얼굴장식",
     "[아바타_한벌옷_A빌드_5주년_보상_001]": "6주년 아바타 한벌옷",
-    "[프로필_이벤트098]": "패스 무료 20단계 프로필 (패스 전용 신규)", "[프로필_이벤트099]": "패스 유료 20단계 프로필 (패스 전용 신규)",
+    "[칭호_이벤트_전리품_05]": "빛의 탐험 누적 칭호", "[프로필_이벤트098]": "패스 무료 20단계 프로필 (패스 전용 신규)", "[프로필_이벤트099]": "패스 유료 20단계 프로필 (패스 전용 신규)",
 }
 LOG, MISSING, REQ_MISSING = [], Counter(), Counter()
 
@@ -131,7 +134,7 @@ DAILY_A = [("[쿠키커터_특별]", 5), ("[쿠키커터_확률업_6주년]", 5)
            ("[쿠키커터_마법]", 5), ("[비스킷_추가능력_특수재설정아이템]", 30), ("[뽑기재화_운명쿠키뽑기_기간제_neon]", 5),
            ("[무지개큐브]", 300), ("[납품권_이벤트_6주년_기간제_neon]", 10), ("[경험의별사탕0006]", 50),
            ("[영혼의조각_Legendary]", 5), ("[선택상자_특별토핑_설탕_10종]", 2), ("[비스킷_추가능력_특수재설정아이템]", 50),
-           ("[뽑기재화_운명쿠키뽑기_기간제_neon]", 10)]
+           ("[쿠키커터_확률업_6주년]", 3)]
 for d, pair in enumerate(DAILY_A, 1):
     rewards(find("CustomEvent", EventMissionId=f"[이벤트_출석_6주년1차_{d + 4:02d}]"), [pair])
 WEEKEND_A = [("[뽑기재화_세인트솔트쿠키]", 500), ("[선택상자_2026_에픽쿠키]", 1), ("[뽑기재화_운명쿠키뽑기_기간제_neon]", 5),
@@ -149,18 +152,18 @@ for lab in ("[이벤트_출석_6주년1차]", "[이벤트_6주년_추억회상]"
 C_RATE = {1: 40, 2: 100, 3: 40, 4: 100, 5: 20, 6: 70, 7: 180, 8: 180}
 for o, q in C_RATE.items():
     setv(find("EventTaskInfo", EventMissionId=f"[이벤트_6주년_코인모으기_{o}]"), "RewardQuantity", str(q))
+p3 = find("EventTaskInfo", EventMissionId="[이벤트_6주년_코인모으기_3]")
+for c, v in dict(RequirementTypes=R("ArcadePvp_Attend", "c3"), RequirementValues="1", RequirementDescription="아케이드 아레나 참여 1회당",
+                 ShortcutId="[숏컷_아케이드아레나화면]").items():
+    setv(p3, c, v, note="시트 3번 아케이드 아레나 (킹덤 아레나는 2/3~2/10 시즌 오픈 전)")
 p9 = find("EventTaskInfo", EventMissionId="[이벤트_6주년_코인모으기_9]")
 for c, v in dict(RequirementTypes=R("Use_AllianceTicket", "c9"), RequirementValues="1", RequirementDescription="수호의 성전 입장 1회당",
-                 RewardQuantity="150", ShortcutId="[숏컷_수호의성전화면]").items():
-    setv(p9, c, v, note="시트 9번 수호의 성전 (레이드: 식별불가 대체, 4주년 선례)")
+                 RewardQuantity="180", ShortcutId="[숏컷_수호의성전화면]").items():
+    setv(p9, c, v, note="시트 수호의 성전 180 (레이드: 식별불가 대체, 4주년 선례)")
 p10 = find("EventTaskInfo", EventMissionId="[이벤트_6주년_코인모으기_10]")
-for c, v in dict(RequirementTypes=R("BossRush_Attend", "c10"), RequirementValues="1", RequirementDescription="보스러시 참여 1회당",
-                 RewardQuantity="100", ShortcutId="[숏컷_보스러시_컨텐츠로비]").items():
-    setv(p10, c, v, note="시트 10번 보스러시 (운명의 결투 대체)")
-clone(p10, dict(EventMissionId="[이벤트_6주년_코인모으기_11]", Order="11", RequirementTypes=R("Use_Item", "c11"),
-                RequirementValues="[시간스테미너], 8", RequirementDescription="운명의 스태미너 젤리 사용 8개당", RewardQuantity="100",
-                ShortcutId="[숏컷_월드맵화면]", RequirementImageResourceKey="neon_6th_coin_dailymission_icon_11"),
-      "시트 13번 운명의 스태미너 젤리 8개당 100 (쿠토체스·빛의 탐험은 신규 REQ 필요로 미반영)")
+for c, v in dict(RequirementTypes=R("Use_Item", "c10"), RequirementValues="[시간스테미너], 8", RequirementDescription="운명의 스태미너 젤리 사용 8개당",
+                 RewardQuantity="100", ShortcutId="[숏컷_월드맵화면]").items():
+    setv(p10, c, v, note="시트 운명의 스태미너 젤리 8개당 100 (보스러시는 N2 시작이라 제외, 쿠토체스·빛의 탐험은 신규 REQ 필요로 미반영)")
 rewards(find("CustomEvent", EventMissionId="[이벤트_6주년_코인모으기_05]"),
         [("[아바타_등장식_A빌드_5주년_보상_001]", 1), ("[칭호_이벤트_6주년누적코인]", 1)])
 
@@ -204,6 +207,19 @@ clone(s3, dict(SlotNumber="2", ShopSlotId=f"[상품_이벤트상점_6주년_페�
 i3 = find("ShopSlotItem", ShopSlotItemPoolId="[ItemShop_6thAnniversary_SlotReward_3]")
 q = clone(i3, dict(ShopSlotItemId=f"[ShopSlotItem_{mx_item + 1}]", ShopSlotItemPoolId=pool, RewardId="[수집아이템_타임쉐도우스킨_6주년]",
                    ItemQuantity="1", SellingPrice="500", TotalStock="1"), "시트 2번 상품 수집 아이템 500코인, 계정 한정 1개")
+# 선별뽑기 재화 10개 10,000코인 (4주차 70,000 언락, 계정 한정) : 4주차 비스킷 선택상자 바로 뒤
+s26 = find("ItemShopSlot", ShopSlotItemPoolId="[ItemShop_6thAnniversary_SlotReward_26]")
+sn = int(s26["new_row"]["SlotNumber"]) + 1
+for p in A:
+    if p["sheet"] == "ItemShopSlot" and int(p["new_row"]["SlotNumber"]) >= sn:
+        setv(p, "SlotNumber", str(int(p["new_row"]["SlotNumber"]) + 1), note="선별뽑기 재화 슬롯을 4주차 비스킷 뒤에 넣어 뒤로 밀림")
+pool2 = f"[ItemShop_6thAnniversary_SlotReward_{mx_slot + 2}]"
+clone(s26, dict(SlotNumber=str(sn), ShopSlotId=f"[상품_이벤트상점_6주년_페스티벌_{mx_slot + 2:04d}]", ShopSlotItemPoolId=pool2),
+      "시트 4주차 [선별뽑기재화_00000] 10개 10,000코인 (가데이터 미반영분)")
+i26 = find("ShopSlotItem", ShopSlotItemPoolId="[ItemShop_6thAnniversary_SlotReward_26]")
+q = clone(i26, dict(ShopSlotItemId=f"[ShopSlotItem_{mx_item + 2}]", ShopSlotItemPoolId=pool2, SellingPrice="10000", TotalStock="1"),
+          "시트 4주차 선별뽑기 재화 10개 10,000코인, 계정 한정 1회")
+rewards(q, [("[선별뽑기재화_00000]", 10)], "RewardId", "ItemQuantity", note="시트 4주차 선별뽑기 재화")
 
 # ======================= (h) 타이틀 퍼즐 =======================
 H_GROUP = [  # title, group reward pairs
@@ -243,6 +259,8 @@ drop(find("CustomEvent", EventMissionId="[이벤트_6주년_타이틀조각모�
 p = find("CustomEvent", EventMissionId="[이벤트_6주년_타이틀조각모음_14]")
 setv(p, "EventMissionClearRequirementValues", "[이벤트_6주년_타이틀조각모음], 12", note="퍼즐 12개 완성")
 rewards(p, [("[쿠키커터_확률업_6주년]", 10), ("[아바타_손가방_A빌드_5주년_보상_001]", 1)])
+setv(p, "EventMissionId", "[이벤트_6주년_타이틀조각모음_13]", note="13번 그룹 제외로 수식 번호가 _13 (엑셀 수식값과 일치)")
+setv(p, "Order", "13", note="수식 Order 13")
 
 # ======================= (i) 선물상자 쌓기 =======================
 GIFT = "[이벤트_6주년_선물상자쌓기]"
@@ -350,6 +368,97 @@ for key, spec in PASS.items():
         rv[0] = f"{pt}, {POINTS[idx]}"
         setv(p, "RequirementValues", "\n".join(rv), p["pink"].get("RequirementValues"))
         p["pink"].pop("RewardIds", None) if not any(t in SHEET_TEMP for t in TOK.findall(p["new_row"]["RewardIds"])) else None
+
+# ======================= (o) 빛의 탐험 =======================
+#   RoadGacha(보드) 타입·시트가 패치 데이터에 없음 -> 최신 전리품 이벤트(지하명왕 전리품_06, GaugeGacha) 구조로 대체.
+#   보드·칸·오브젝트·빛 범위(RoadGachaEventInfo/TileRate/Object/LightLevel)는 미반영 (브리핑 보고)
+LOOT = "[이벤트_빛의탐험_세인트솔트]"
+PT = "[전리품용활동포인트07]"
+ROAD = "RoadGachaEvent 신규 타입·시트 미존재 → 기존 GaugeGachaEvent(전리품_06) 구조 임시. 보드/칸/오브젝트/빛 범위 데이터 필요"
+pe = find("EventInfo", Id=LOOT)
+setv(pe, "EventType", "GaugeGachaEvent", ROAD)
+setv(pe, "EventCategoryId", "[업데이트 이벤트]")
+setv(find("EventSchedule", EventId=LOOT), "EventScheduleId", "[neon1_빛의탐험_세인트솔트]", note="스케줄 ID 이벤트명 기준")
+O_TASK = [  # req, value, point, desc, icon
+    ("Multiple_EpisodeGroups_Land_Clear", "[에피소드_월드탐험], [에피소드_월드탐험_비스트이스트], [에피소드_월드탐험_운명의시간선], null, null, 1", 100, "월드탐험 아무곳이나 클리어 1회당"),
+    ("DailyDungeon_Clear", "null, 1", 300, "오늘의 현상수배 클리어 1회당"),
+    ("MineExplore_Complete_ExploreType", "null, 1", 1000, "광산 탐사 완료 1회당"),
+    ("ArcadePvp_Attend", "1", 200, "아케이드 아레나 참여 1회당"),
+    ("Expedition_Airballoon_Start", "1", 800, "곰젤리 열기구 보내기 1회당"),
+]
+ot = [p for p in A if p["sheet"] == "EventTaskInfo" and norm(p["new_row"].get("EventId")) == LOOT]
+while len(ot) < len(O_TASK):
+    n = len(ot) + 1
+    ot.append(clone(ot[-1], dict(EventMissionId=f"[이벤트_빛의탐험_세인트솔트_{n}]", Order=str(n)), "시트 탐험 포인트 미션 5개 (기존 3개에서 추가)"))
+for i, (p, (req, val, pt, desc)) in enumerate(zip(ot, O_TASK), 1):
+    setv(p, "RequirementTypes", R(req, f"o{i}")); setv(p, "RequirementValues", val)
+    setv(p, "RewardQuantity", str(pt)); setv(p, "RequirementDescription", desc)
+    setv(p, "RewardLimitQuantity", "4000", note="시트 하루 상한 4,000")
+    if i > 1:
+        p["pink"]["RequirementImageResourceKey"] = "지하명왕 전리품 아이콘 임시 → 빛의 탐험 미션 아이콘"
+O_CUM = [(10, [("[쿠키커터_마법]", 5), ("[비스킷_추가능력_재설정아이템]", 30)]),
+         (50, [("[선택상자_특별토핑_세인트솔트_10종]", 5), ("[비스킷_추가능력_특수재설정아이템]", 20)]),
+         (100, [("[뽑기재화_세인트솔트쿠키]", 1000), ("[뽑기재화_운명쿠키뽑기_기간제_neon]", 10), ("[칭호_이벤트_전리품_05]", 1)])]
+for k, (need, pairs) in enumerate(O_CUM, 1):
+    p = find("CustomEvent", EventMissionId=f"[이벤트_빛의탐험_세인트솔트_{k:02d}]")
+    mission(p, "GaugeGachaReward_Count", f"{LOOT}, {need}", 1)
+    p["pink"]["EventMissionClearRequirementTypes"] = "GaugeGachaReward_Count 임시 → 빛의 탐험 누적 전리품 REQ (RoadGacha 신규)"
+    rewards(p, pairs)
+BOX = {g: f"[보상_빛의탐험_세인트솔트_{g}전리품]" for g in ("일반", "고급", "희귀", "전설")}
+O_BOX = {
+ "일반": [("[뽑기재화_세인트솔트쿠키]", 100, 5), ("[크리스탈]", 100, 5), ("[무지개큐브]", 100, 5), ("[쿠키커터_특별]", 5, 2), ("[쿠키커터_마법]", 5, 2),
+          ("[오색진주]", 200, 15), ("[찬란한빛조각]", 60, 15), ("[빨리감기태엽장치]", 5, 15), ("[토핑조각]", 20, 15), ("[보물뽑기권]", 3, 15),
+          ("[가속권_1분]", 5, 15), ("[가속권_10분]", 5, 15), ("[코인]", 30000, 15), ("[설탕결정_마력]", 10, 15), ("[설탕결정_신속]", 10, 15),
+          ("[비스킷_레벨업_레어]", 10, 15), ("[비스킷_레벨업_커먼]", 10, 15), ("[경험의별사탕0007]", 10, 15), ("[경험의별사탕0006]", 10, 15),
+          ("[비스킷_추가능력_재설정아이템]", 10, 15)],
+ "고급": [("[선택상자_에픽영혼석_112종_리트머스]", 1, 2), ("[뽑기재화_세인트솔트쿠키]", 200, 7), ("[크리스탈]", 200, 7), ("[무지개큐브]", 200, 7),
+          ("[뽑기재화_운명쿠키뽑기_기간제_neon]", 2, 7), ("[토핑조각]", 50, 30), ("[찬란한빛조각]", 100, 30), ("[가속권_30분]", 5, 30),
+          ("[영혼의조각_Epic]", 5, 30), ("[보물뽑기권]", 8, 30), ("[비스킷_추가능력_재설정아이템]", 20, 30), ("[비스킷_추가능력_특수재설정아이템]", 10, 20)],
+ "희귀": [("[세인트솔트쿠키영혼석]", 3, 1), ("[세인트솔트쿠키영혼석]", 1, 2), ("[선택상자_슈퍼에픽영혼석_12종_포비돈요오드_1개]", 1, 5),
+          ("[뽑기재화_세인트솔트쿠키]", 200, 5), ("[크리스탈]", 200, 5), ("[무지개큐브]", 200, 5), ("[뽑기재화_운명쿠키뽑기_기간제_neon]", 2, 6),
+          ("[쿠키커터_특별]", 8, 10), ("[쿠키커터_마법]", 8, 10), ("[보물뽑기권]", 15, 25), ("[경험의별사탕0007]", 15, 25)],
+ "전설": [("[세인트솔트쿠키영혼석]", 5, 1), ("[세인트솔트쿠키영혼석]", 2, 2), ("[선택상자_슈퍼에픽영혼석_12종_포비돈요오드_1개]", 3, 5),
+          ("[뽑기재화_세인트솔트쿠키]", 500, 5), ("[크리스탈]", 500, 5), ("[무지개큐브]", 500, 5), ("[뽑기재화_운명쿠키뽑기_기간제_neon]", 5, 6),
+          ("[쿠키커터_특별]", 10, 15), ("[쿠키커터_마법]", 10, 15), ("[보물뽑기권]", 30, 25), ("[경험의별사탕0007]", 50, 25)],
+}
+BOX_NAME = {"일반": "평범한 전리품 보물상자", "고급": "영롱한 전리품 보물상자", "희귀": "풍요로운 전리품 보물상자", "전설": "전설의 전리품 보물상자"}
+for g, items in O_BOX.items():
+    rr = sorted([p for p in A if p["sheet"] == "RandomReward" and norm(p["new_row"].get("Id")) == BOX[g]], key=lambda p: int(p["new_row"]["RateOrder"]))
+    while len(rr) > len(items):
+        drop(rr.pop(), f"(o) 시트 {g} 상자 구성 {len(items)}종")
+    while len(rr) < len(items):
+        rr.append(clone(rr[-1], dict(RateOrder=str(len(rr) + 1), Name=""), f"(o) 시트 {g} 상자 구성 {len(items)}종"))
+    for n, (p, (t, q, w)) in enumerate(zip(rr, items), 1):
+        v, why = T(t, f"RandomReward.{BOX[g]}#{n}")
+        setv(p, "RateOrder", str(n)); setv(p, "GoodsId", v, why)
+        setv(p, "MinimumQuantity", str(q)); setv(p, "MaximumQuantity", str(q)); setv(p, "GoodsWeight", str(w))
+    setv(rr[0], "Name", BOX_NAME[g], note="전설 상자 이름은 가문구" if g == "전설" else "")
+gi = find("EventGachaInfo", EventDataId=LOOT)
+setv(gi, "RandomRewardIds", ", ".join(BOX[g] for g in ("전설", "희귀", "고급", "일반")), note="시트 상자 4등급")
+setv(gi, "RateInfoIds", "[확률표문구_이벤트_전리품_최상급], [확률표문구_이벤트_전리품_상급], [확률표문구_이벤트_전리품_중급], [확률표문구_이벤트_전리품_하급]")
+# 게이지 몬스터: 하급→일반(Bronze) · 중급 1~3→고급(Silver) · 중급 4~5→희귀(Gold) · 상급→전설(Special). 비용은 시트 Monster_02 기준
+for p in [p for p in A if p["sheet"] == "GaugeGachaEvent" and norm(p["new_row"].get("Id")) == LOOT]:
+    gid = p["new_row"]["GaugeGachaId"]
+    n = int(re.search(r"몬스터_(\d+)_", gid).group(1))
+    g, chest, cost = (("일반", "Bronze", 320) if "하급몬스터" in gid else ("전설", "GaugeGacha_Special", 960) if "상급몬스터" in gid
+                      else ("고급", "Silver", 480) if n <= 3 else ("희귀", "Gold", 640))
+    setv(p, "RewardIds", BOX[g]); setv(p, "RewardChestType", chest); setv(p, "GaugeRequirementCount", str(cost))
+    p["pink"]["GaugeGachaId"] = "게이지 몬스터 임시 → RoadGachaObject(칸 오브젝트, 시트 A-4) 신규 구조로 대체"
+
+# ======================= (j) 비스킷 대장간 속성 =======================
+# 2026-12-11 develop(309b8c232)에 SixthAnniversary BeascuitAttribute 행이 등록됨 -> 복제 행은 빼고, 기존 행의 비용·숏컷만 이번 가데이터 6주년 코인/대장간으로 수정
+ba = find("BeascuitAttribute", AcquirementType="SixthAnniversary")
+drop(ba, "develop에 SixthAnniversary 행이 이미 등록됨 (중복 키) → 기존 행 수정으로 전환")
+BA_SET = {"AnotherResetCostItemIds": "[6주년_이벤트코인]", "AnotherSpecialResetCostItemIds": "[6주년_이벤트코인]",
+          "AnotherResetShortcutValue": "[이벤트_6주년_비스킷_대장간]"}
+cur = [r for (f, s_, _), r in D["rows"].items() if f == "BeascuitData" and s_ == "BeascuitAttribute" and r.get("AcquirementType") == "SixthAnniversary"]
+assert len(cur) == 1
+P["modify"] = [m for m in P["modify"] if m["sheet"] != "BeascuitAttribute"]
+P["modify"].append(dict(file="BeascuitData", sheet="BeascuitAttribute", match={"AcquirementType": "SixthAnniversary"}, set=BA_SET,
+                        old={k: cur[0].get(k, "") for k in BA_SET}))
+for k, v in BA_SET.items():
+    LOG.append(dict(label="(j) 6주년 비스킷 대장간", file="BeascuitData", sheet="BeascuitAttribute", key="SixthAnniversary", col=k,
+                    old=cur[0].get(k, ""), new=v, note="기존 행 수정 (5주년 코인·대장간 → 6주년)"))
 
 # ---------- summary ----------
 json.dump(P, open(EV + "plan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
