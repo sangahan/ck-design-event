@@ -311,5 +311,5 @@
 
 기존 이벤트를 복제할 수 없는 신규 타입 이벤트(예: 빛의 탐험 `RoadGachaEvent`)의 구조 설계 규칙은 스킬로 옮겼다.
 
-- 규칙: [`.claude/skills/ck-eventdraft-maker/references/structure_rules.md`](../.claude/skills/ck-eventdraft-maker/references/structure_rules.md)
-- 진행 방법: [`ck-eventdraft-maker` SKILL.md](../.claude/skills/ck-eventdraft-maker/SKILL.md)
+- 규칙: [`.claude/skills/ck-eventsheet-maker/references/structure_rules.md`](../.claude/skills/ck-eventsheet-maker/references/structure_rules.md)
+- 진행 방법: [`ck-eventsheet-maker` SKILL.md](../.claude/skills/ck-eventsheet-maker/SKILL.md)
