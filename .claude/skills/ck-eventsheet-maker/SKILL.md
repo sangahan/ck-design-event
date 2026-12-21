@@ -1,6 +1,6 @@
 ---
 name: ck-eventsheet-maker
-description: 쿠키런 킹덤 신규 타입 이벤트(기존 이벤트를 복제할 수 없는 이벤트, 예: 빛의 탐험 RoadGachaEvent)의 데이터 구조 제안 구글 시트를 실버전으로 정비하는 팀 공용 스킬. 기획서(Figma)와 초안 시트를 읽어 빠진 요소를 찾고, 변수를 개발 용어로 바꾸고, 신규 시트·컬럼(Flag/Type/Name)·ID 규칙·Requirement·Enum 리스트를 정리해 같은 시트에 반영한다. 사용자가 ck-eventsheet-maker(이전 이름 ck-eventdraft-maker)를 부르거나, 신규 이벤트 데이터 구조 정비/실버전 정리, 이벤트 데이터 구조 시트 정리, 신규 이벤트 타입 시트 설계, 이벤트 ID 규칙 맞추기, 이벤트 Requirement·Enum 리스트업, 사용자가 고친 구조 시트 기준으로 규칙 다시 맞추기를 언급하면 반드시 이 스킬을 사용한다. (Figma 기획서에서 데이터 초안을 처음 만드는 일반 작업은 ck-patch-data-4의 data-proposal-draft, 개발 관점 리뷰는 data-proposal-review가 맡는다. 이 스킬은 이벤트 기획 쪽 구조 규칙을 적용해 시트를 정비한다.)
+description: 쿠키런 킹덤 신규 타입 이벤트(기존 이벤트를 복제할 수 없는 이벤트, 예: 빛의 탐험 RoadGachaEvent)의 데이터 구조 제안 구글 시트를 실버전으로 정비하는 팀 공용 스킬. 기획서(Figma)와 초안 시트를 읽어 빠진 요소를 찾고, 변수를 개발 용어로 바꾸고, 신규 시트·컬럼(Flag/Type/Name)·ID 규칙·Requirement·Enum 리스트를 정리해 같은 시트에 반영한다. 사용자가 ck-eventsheet-maker(이전 이름 ck-eventdraft-maker)를 부르거나, 신규 이벤트 데이터 구조 정비/실버전 정리, 이벤트 데이터 구조 시트 정리, 신규 이벤트 타입 시트 설계, 이벤트 ID 규칙 맞추기, 이벤트 Requirement·Enum 리스트업, 사용자가 고친 구조 시트 기준으로 규칙 다시 맞추기를 언급하면 반드시 이 스킬을 사용한다. (Figma 기획서에서 데이터 초안을 처음 만드는 일반 작업은 ck-patch-data-5의 data-proposal-draft, 개발 관점 리뷰는 data-proposal-review가 맡는다. 이 스킬은 이벤트 기획 쪽 구조 규칙을 적용해 시트를 정비한다.)
 ---
 
 # 신규 이벤트 데이터 구조 시트 정비
@@ -13,7 +13,7 @@ description: 쿠키런 킹덤 신규 타입 이벤트(기존 이벤트를 복제
 
 ## 사전 조건
 - Google Sheets 커넥터 인증. 시트를 고치기 전에 `anthropic-skills:google-workspace` 스킬을 로드한다.
-- 레퍼런스 데이터 조회용 로컬 `ck-patch-data-4` 저장소. 조회는 그 저장소의 `scripts/query-data` 도구로 한다 (`rows` / `lookup` / `find`). 패치 데이터는 읽기만 한다.
+- 레퍼런스 데이터 조회용 로컬 `ck-patch-data-5` 저장소. 조회는 그 저장소의 `scripts/query-data` 도구로 한다 (`rows` / `lookup` / `find`). 패치 데이터는 읽기만 한다.
 - 기획서가 Figma면 Figma 커넥터 (없으면 시트 내용과 사용자 설명만으로 진행하고 그 사실을 알린다).
 
 ## 입력 (대화에 있으면 다시 묻지 않는다)
@@ -50,4 +50,4 @@ description: 쿠키런 킹덤 신규 타입 이벤트(기존 이벤트를 복제
 
 ## 결과 보고
 - 시트 링크(링크는 그대로임을 알림), 바뀐 점, 맞춘 규칙(표), 결정이 필요한 것만.
-- 패치 데이터 xlsx 반영·커밋은 하지 않는다. 회의 확정 후 ck-patch-data-4 저장소 규칙에 따라 따로 진행한다.
+- 패치 데이터 xlsx 반영·커밋은 하지 않는다. 회의 확정 후 ck-patch-data-5 저장소 규칙에 따라 따로 진행한다.

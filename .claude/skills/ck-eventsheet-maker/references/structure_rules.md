@@ -8,7 +8,7 @@
    - `.\scripts\query-data.cmd lookup '[레퍼런스_ID]'` 로 관련 행이 어느 시트에 퍼져 있는지 확인
 3. **기존 시트 재사용 판단**: EventInfo, EventSchedule, EventTaskInfo, EventGachaInfo, ItemData, RewardData, ContentsGuideData처럼 행만 추가하면 되는 시트는 그대로 쓴다. 기존 시트로 표현할 수 없는 규칙만 신규 시트로 만든다.
 4. **제안 시트 작성**: Google Sheet에 2장 형식으로 작성한다. 처음 초안은 `시트1_사본`처럼 백업 탭으로 남긴다.
-5. **회의 후 xlsx 반영**: 확정된 구조만 `protobuf/*Data.xlsx`에 옮기고 dump를 재생성한다. 반영 전 ck-patch-data-4의 `protobuf/_DESIGN/patcher_excel_data_format_guide.md`를 확인한다.
+5. **회의 후 xlsx 반영**: 확정된 구조만 `protobuf/*Data.xlsx`에 옮기고 dump를 재생성한다. 반영 전 ck-patch-data-5의 `protobuf/_DESIGN/patcher_excel_data_format_guide.md`를 확인한다.
 
 ## 2. 제안 시트 문서 형식
 - **개요** 표 (`구분 | 내용`): 이벤트 타입, 관리 파일, **ID 규칙**

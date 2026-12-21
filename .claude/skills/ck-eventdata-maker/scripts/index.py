@@ -1,4 +1,4 @@
-"""Build a symbolic-ID index from ck-patch-data-4 text/*.toml (read-only).
+"""Build a symbolic-ID index from ck-patch-data-5 text/*.toml (read-only).
 index.pkl: {
   'defs': {token: [(file, sheet, col, rec)]}   # token appears in a KEY column
   'refs': {token: [(file, sheet, col, rec)]}   # token appears anywhere
@@ -9,7 +9,7 @@ index.pkl: {
 import sys, re, glob, os, pickle, tomllib
 from collections import defaultdict
 sys.stdout.reconfigure(encoding="utf-8")
-ROOT = "C:/Users/USER/ck-patch-data-4/text"
+ROOT = "C:/Users/USER/ck-patch-data-5/text"
 TOK = re.compile(r"\[[^\[\]\n]+\]")
 defs, refs, rows, schema = defaultdict(list), defaultdict(list), {}, {}
 for path in sorted(glob.glob(ROOT + "/*.toml")):

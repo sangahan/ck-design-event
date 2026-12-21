@@ -21,7 +21,7 @@ for p in A:   # ids defined by this draft's own rows
         if TOK.fullmatch(v):
             DEFINED.add(v)
 import tomllib
-ENUM = tomllib.loads(open("C:/Users/USER/ck-patch-data-4/text/EnumData.toml", encoding="utf-8").read())
+ENUM = tomllib.loads(open("C:/Users/USER/ck-patch-data-5/text/EnumData.toml", encoding="utf-8").read())
 REQS = {r["EnumName"] for r in ENUM["EnumList"]["rows"] if r.get("EnumType") == "RequirementType"}
 
 # sheet ID that does not exist -> (existing placeholder, what it must become)

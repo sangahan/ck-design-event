@@ -10,7 +10,7 @@ import sys, json, re, os, tomllib
 import win32com.client as win32
 sys.stdout.reconfigure(encoding="utf-8")
 EV = "C:/Users/USER/AppData/Local/Temp/claude/s/111770776595/scratchpad/ev/"
-REPO = "C:/Users/USER/ck-patch-data-4/"
+REPO = "C:/Users/USER/ck-patch-data-5/"
 OUT = sys.argv[1]
 P = json.load(open(EV + "plan.json", encoding="utf-8"))
 norm = lambda s: re.sub(r"\s+", "", s)

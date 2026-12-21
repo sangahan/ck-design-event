@@ -12,12 +12,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `guides/{빌드}_이벤트타입별_데이터가이드.md`: 빌드 담당 이벤트를 타입별로 정리. 복제형 이벤트(레퍼런스 행을 ID 치환)는 여기 방법대로 작업한다.
 - `ck-eventsheet-maker`: 복제가 안 되는 신규 타입 이벤트의 구조 제안 구글 시트를 정비한다. 규칙은 `references/structure_rules.md`, 변경 이력은 `references/feedback_log.md`.
-- `ck-eventdata-maker`: 복제형 이벤트의 가데이터를 `ck-patch-data-4/protobuf/<날짜_시각>_이벤트파일/`에 `<원본명>_clude.xlsx` 사본으로 만든다(원본 미수정, 노랑=작업 행·시트탭, 분홍+굵게=임시 ID, 수식 셀 유지, `<날짜_시각>_작업브리핑.xlsx`). 밸런스(보상) 시트가 있으면 복제 계획 위에 시트 값을 덮어쓴다(`sheet_apply.py`, 없는 ID·REQ는 지어내지 않고 기존 값을 분홍으로). 파이프라인 스크립트는 `scripts/`.
-- 일반 데이터 초안 생성·개발 관점 리뷰는 `ck-patch-data-4` 저장소의 `data-proposal-draft` / `data-proposal-review` 스킬이 맡는다.
+- `ck-eventdata-maker`: 복제형 이벤트의 가데이터를 `ck-patch-data-5/protobuf/<날짜_시각>_이벤트파일/`에 `<원본명>_clude.xlsx` 사본으로 만든다(원본 미수정, 노랑=작업 행·시트탭, 분홍+굵게=임시 ID, 수식 셀 유지, `<날짜_시각>_작업브리핑.xlsx`). 밸런스(보상) 시트가 있으면 복제 계획 위에 시트 값을 덮어쓴다(`sheet_apply.py`, 없는 ID·REQ는 지어내지 않고 기존 값을 분홍으로). 파이프라인 스크립트는 `scripts/`.
+- 일반 데이터 초안 생성·개발 관점 리뷰는 `ck-patch-data-5` 저장소의 `data-proposal-draft` / `data-proposal-review` 스킬이 맡는다.
 
 ## 외부 인터페이스
 
-- 패치 데이터: 로컬 `ck-patch-data-4` 저장소. `protobuf/*Data.xlsx`가 원본, `text/*.toml`이 덤프다. 조회는 그 저장소의 `scripts/query-data` 도구(`rows` / `lookup` / `find`)로 하고, **이 저장소 작업 중에는 패치 데이터를 고치지 않는다.**
+- 패치 데이터: 로컬 `ck-patch-data-5` 저장소. `protobuf/*Data.xlsx`가 원본, `text/*.toml`이 덤프다. 조회는 그 저장소의 `scripts/query-data` 도구(`rows` / `lookup` / `find`)로 하고, **이 저장소 작업 중에는 패치 데이터를 고치지 않는다.**
 - 구글 시트: 데이터 구조 제안 시트. 시트 작업 전 `anthropic-skills:google-workspace` 스킬을 로드한다.
 - Figma: 이벤트 기획서 (「2027 킹덤 이벤트 기획서 (Neon~)」 등).
 

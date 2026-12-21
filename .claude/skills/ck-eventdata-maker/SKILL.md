@@ -1,6 +1,6 @@
 ---
 name: ck-eventdata-maker
-description: 쿠키런 킹덤 복제형 이벤트(작년/지난 빌드 이벤트를 행 복제해 만드는 이벤트)의 가데이터(초안 데이터)를 ck-patch-data-4 protobuf 워크북에 만드는 팀 공용 스킬. 원본은 건드리지 않고 protobuf/<날짜_시각>_이벤트파일/ 폴더에 <원본명>_clude.xlsx 사본을 만들어 행을 추가하고, 작업 행·시트탭은 노란색, 임시 ID는 분홍+굵게 표시하며, 같은 폴더에 <날짜_시각>_작업브리핑.xlsx(추가 행 위치, 임시 ID, 주의사항)를 만든다. 사용자가 ck-eventdata-maker(이전 이름 ck-eventdata-draft)를 부르거나, 이벤트 가데이터/초안 데이터/이벤트 데이터 초안 생성, 지난 이벤트 복제해서 이번 빌드 데이터 만들기, 주년 이벤트 데이터 교체, 밸런스/보상 시트 값으로 가데이터 갱신·덮어쓰기를 언급하면 반드시 이 스킬을 사용한다. 밸런스 시트가 있으면 복제 계획 위에 시트의 미션·보상·밸런스 값을 덮어쓰고, 없으면 복제값으로 만든다.
+description: 쿠키런 킹덤 복제형 이벤트(작년/지난 빌드 이벤트를 행 복제해 만드는 이벤트)의 가데이터(초안 데이터)를 ck-patch-data-5 protobuf 워크북에 만드는 팀 공용 스킬. 원본은 건드리지 않고 protobuf/<날짜_시각>_이벤트파일/ 폴더에 <원본명>_clude.xlsx 사본을 만들어 행을 추가하고, 작업 행·시트탭은 노란색, 임시 ID는 분홍+굵게 표시하며, 같은 폴더에 <날짜_시각>_작업브리핑.xlsx(추가 행 위치, 임시 ID, 주의사항)를 만든다. 사용자가 ck-eventdata-maker(이전 이름 ck-eventdata-draft)를 부르거나, 이벤트 가데이터/초안 데이터/이벤트 데이터 초안 생성, 지난 이벤트 복제해서 이번 빌드 데이터 만들기, 주년 이벤트 데이터 교체, 밸런스/보상 시트 값으로 가데이터 갱신·덮어쓰기를 언급하면 반드시 이 스킬을 사용한다. 밸런스 시트가 있으면 복제 계획 위에 시트의 미션·보상·밸런스 값을 덮어쓰고, 없으면 복제값으로 만든다.
 ---
 
 # 이벤트 가데이터 초안 생성 (_clude 사본 방식)
@@ -9,7 +9,7 @@ description: 쿠키런 킹덤 복제형 이벤트(작년/지난 빌드 이벤트
 
 ## 작업 규칙 (사용자 확정, 2026-12-07)
 
-1. **원본 직접 수정 금지.** 작업한 엑셀은 `<원본파일명>_clude.xlsx`로 따로 만든다(예: `EventData_clude.xlsx`). 모두 `ck-patch-data-4/protobuf/<YYYYMMDD_HHMM>_이벤트파일/` 폴더에 모은다(예: `20261207_1201_이벤트파일`). 시각은 작업 시작 시점의 현재 시각이다.
+1. **원본 직접 수정 금지.** 작업한 엑셀은 `<원본파일명>_clude.xlsx`로 따로 만든다(예: `EventData_clude.xlsx`). 모두 `ck-patch-data-5/protobuf/<YYYYMMDD_HHMM>_이벤트파일/` 폴더에 모은다(예: `20261207_1201_이벤트파일`). 시각은 작업 시작 시점의 현재 시각이다.
 2. **작업 표시 = 노란색.** 데이터를 넣은 시트는 시트탭을 노란색으로, 추가한 행은 행 전체를 노란색으로 칠한다. 기존 행을 고쳤으면 고친 셀을 노란색으로 칠한다.
 3. **임시 ID = 분홍 + 굵게.** 실보상·리소스가 준비되지 않아 기존 ID를 임시로 넣은 셀은 분홍색으로 칠하고 글자를 굵게 한다. 없는 ID를 지어내서 넣지 않는다. 기존 ID를 임시로 넣고 반드시 보고한다.
 4. **작업 브리핑.** 같은 폴더에 `<YYYYMMDD_HHMM>_작업브리핑.xlsx`를 만든다.
@@ -77,7 +77,7 @@ https://docs.google.com/spreadsheets/d/1UXglVu9NZqQed0x5_G74BjfM4Sw5uSQQATlkNRFo
 - 이후 3~8단계(사본, 쓰기, 재계산, 검증, 브리핑, 보고)는 같다. 보고에는 이벤트별로 시트에 맞춰 바꾼 것, 기존 ID로 대신 넣은 시트 ID 표, 반영하지 않은 것을 넣는다.
 
 ## 사전 준비
-- `ck-patch-data-4/AGENTS.md`, `protobuf/_DESIGN/patcher_excel_data_format_guide.md`, `scripts/data-maintenance.md`를 읽는다.
+- `ck-patch-data-5/AGENTS.md`, `protobuf/_DESIGN/patcher_excel_data_format_guide.md`, `scripts/data-maintenance.md`를 읽는다.
 - 이벤트 타입별 작업 방법: `ck-design-event/guides/` 문서.
 - Windows + Excel + pywin32 필요. Excel COM 주의사항은 아래 "Excel COM 함정"을 따른다.
 
