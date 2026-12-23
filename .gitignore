@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 ~$*
+
+# Codex용 로컬 사본 (원본은 .claude/, CLAUDE.md)
+.agents/
+AGENTS.md
