@@ -18,6 +18,21 @@ description: 쿠키런 킹덤 복제형 이벤트(작년/지난 빌드 이벤트
 5. **ID가 "있다"는 것은 `origin/develop`에 머지돼 있다는 뜻이다** (2026-12-23 추가). 작업 전에 `git fetch` 후 `origin/develop`의 `text/*.toml` 정의(`Id`/`GoodsId` 등)로 확인한다(`git grep ... origin/develop -- text/`). feature 브랜치에만 있는 ID(예: 2026-12 `[파우더_공용]` 계열, `feature/neon-dailydungeon-and-levelup`에만 있음)는 넣지 않는다. 원본에 넣으면 동기화 오류가 난다. 기존 값을 그대로 두고 브리핑 "보류"에 "브랜치 머지 후 교체"로 적는다. validate는 참조 ID가 있는지 검사하지 않으므로, 쓰고 나서 바뀐 줄의 ID가 모두 `origin/develop`에 정의돼 있는지 따로 확인한다.
 6. **보상 칸 수는 기획서 형태를 따른다** (2026-12-23 추가). 미션에 보상을 넣거나 바꾸기 전에 이벤트 Figma 기획서에서 그 미션 UI에 보상을 몇 종까지 표시하는지 확인한다(예: 출석 이벤트는 일차마다 1종). 데이터 칸이 쉼표로 여러 개를 받더라도 기획서가 1종이면 **추가하지 말고 교체**한다. 기획서에서 확인하지 못하면 같은 이벤트·선례 행의 보상 종 수를 따르고, 늘려야 하면 사용자에게 확인한다. 보상을 바꾸면 밸런스 시트에도 같은 값을 맞춘다(사용자가 시트 갱신을 요청한 경우).
 
+7. **미션 문구의 요구치는 `{n}` 인자로 쓴다** (2026-12-28 추가). `MissionDescription`(CustomEvent·CustomGroupEvent), `RequirementDescription`(EventTaskInfo)에 요구 카운트를 숫자로 박지 않는다(예: `킹덤 아레나 10회 참여하기` → `킹덤 아레나 {0}회 참여하기`). `n`은 Requirement 값 리스트(`EventMissionClearRequirementValues` / `RequirementValues`)를 0부터 센 번호다. 미션 카운트를 바꿔도 번역키를 다시 만들 필요가 없어 밸런스 수정이 쉬워진다.
+   - 번호 기준: `RequirementData` Requirement 시트의 `RequiredCountIndex`(요구 카운트 위치)와 `GameDataParameterType`의 `RawValue` 위치. 같은 Requirement를 쓰는 기존 이벤트 문구의 `{k}`와 맞는지 확인한다(예: `PVP_Attend` {0}, `Land_Clear` {1}, `DailyDungeon_Clear` {1}, `Multiple_EpisodeGroups_Land_Clear` {5}, `Cookie_Level` 명수 {2}·레벨 {0}).
+   - 요구치로 읽히는 숫자만 바꾼다: 숫자 뒤에 회·개·번·명·바퀴·레벨·대·칸 등이 붙거나 앞에 `레벨`이 있는 경우. `1일차`, `3층`, `100시간`(값은 초 단위 360000)처럼 값과 표기가 다르면 그대로 두고 브리핑 '확인 권장'에 적는다.
+   - 임시 REQ로 채운 행(신규 REQ 대기, 예: (n) 하우징 가이드)은 문구와 REQ가 맞지 않으니 손대지 않는다.
+8. **비어 있는 ShortcutId/ShortcutValue는 기존 행을 참고해 채운다** (2026-12-28 추가). 유저가 미션에서 바로가기로 이동해야 달성이 쉽다. 같은 Requirement·비슷한 값의 기존 행에서 찾고, 지어내지 않는다. 우선순위:
+   1. 같은 REQ + 같은 값 형태의 기존 행 (현행 EventData 먼저, 없으면 zArchiveEventData). 전례의 ShortcutValue가 그 행 요구값 안의 값이면 이번 행의 같은 자리 값으로 바꿔 넣고, 요구값과 무관한 특정 대상(예: 지난 한정뽑기 `[퍼플한정뽑기]`)이면 쓰지 않는다.
+   2. 값이 이벤트 ID인 REQ: 그 이벤트를 ShortcutValue로 쓰는 기존 숏컷(예: `[숏컷_n주년페스티벌_룰렛화면]` + `[이벤트_6주년_룰렛]`). 전용 숏컷이 없으면 `[숏컷_이벤트화면]` + 이벤트 ID.
+   3. 같은 REQ의 다른 값 형태 행 중 ShortcutValue가 빈 숏컷.
+   4. `RequirementData`의 기본 `ShortcutId`. 단 값이 `null`(아무 대상)인데 대상이 필요한 숏컷(`[숏컷_Requirement_*]`, `*포커싱`)은 쓰지 않는다.
+   5. 유사 REQ 전례(예: `Land_Clear null, n` → `Multiple_EpisodeGroups_Land_Clear`의 `[숏컷_월드맵화면]`).
+   - 못 찾으면 비워 두고 브리핑 '미기입'에 적는다. 3~5로 넣은 값은 '확인 권장'으로 따로 적는다.
+   - 숏컷을 넣지 않는 행: 자기 이벤트 화면 안에서 진행하는 미션(요구값에 자기 이벤트 ID가 있음: 코인 누적, 보드게임 완주, 미션 n개 완료 등), 출석(`Attendance*`).
+   - 넣은 숏컷 ID가 `origin/develop`의 ShortcutData에 정의돼 있는지 확인한다.
+   - 스크립트: `scripts/mission_text_shortcut.py`(제안 생성) → `scripts/apply_cells.py`(기존 행 셀 수정). 새 행을 복제할 때도 `plan.py`·`sheet_apply.py` 다음에 같은 규칙으로 검사한다.
+
 브리핑 주의사항에 반드시 넣을 것 (2026-12-07 추가):
 - **재사용한 이전 시즌 리소스 키**(BGM, 아이콘, 프리팹, 버튼 리소스 등 분홍이 아닌 값)를 목록으로 남긴다. `briefing.py`의 "3. 재사용한 이전 시즌 리소스 키"가 자동으로 모은다.
 - **신규 Enum이 필요한 항목.** 주년/시즌마다 값이 하나씩 추가되는 Enum(예: `BeascuitAcquirementType` FourthAnniversary→FifthAnniversary→SixthAnniversary, `PassiveItemTag`)을 선례로 확인한다. 필요한 값은 **새 행으로 추가**하고, 이전 시즌 행을 덮어쓰지 않는다. Enum이 아직 없으면 해당 셀을 분홍으로 두고, "담당자 Enum 추가 후 유효"라고 적고, validate 실패 1건을 예상 오류로 기록한다.
@@ -92,6 +107,7 @@ https://docs.google.com/spreadsheets/d/1UXglVu9NZqQed0x5_G74BjfM4Sw5uSQQATlkNRFo
    - 복제할 원본 행(SOURCES)과 ID 치환 규칙(예: 5주년→6주년, apt1_→neon1_, 2025→2026)을 정한다.
    - 새 토큰이 정의돼 있지 않고 다른 곳에서 참조되는 보상/리소스면 **기존 토큰을 유지하고 분홍(pink)으로 표시**한다. 사유 문구는 `"임시값 → 교체할 실보상"` 형식으로 쓴다(브리핑이 이 형식으로 나눈다).
    - 키 중복, 남은 구 토큰을 검사한다.
+   - **2-2. 문구 인자화·숏컷 검사** (작업 규칙 7·8): 계획에 들어간 미션 행의 문구 숫자와 빈 숏컷을 `mission_text_shortcut.py`로 검사해 계획값에 반영한다. 이미 develop에 등록된 행을 고칠 때는 제안 json을 `apply_cells.py`로 사본에 적용한다.
 3. **사본 만들기**: 폴더를 만들고 대상 원본 xlsx를 `<Name>_clude.xlsx`로 복사한다.
 4. **쓰기** `python writer2.py OUTDIR Name...`: 원본 행을 시트 끝에 복사해 바뀐 셀만 덮어쓰고, 색을 칠하고, `writes_log.json`에 행 번호를 기록한다.
 5. **재계산** `python recalc.py OUTDIR Name...`: 계산 모드를 자동으로 되돌리고 CalculateFull 후 저장한다(쓰기와 같은 Excel 세션에서 하면 EventData에서 Excel이 죽는다).
