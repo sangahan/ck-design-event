@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 스킬·문서 흐름
 
+- `guides/이벤트_담당자_공용가이드.md`: 모든 빌드(OTL, POP, QQQ …) 공용 규칙의 기준 문서. 이벤트 데이터·밸런스·QA 작업 전에 먼저 읽는다. 공용 규칙은 여기에, 특정 빌드의 ID·수치는 `{빌드}_` 문서에 적는다.
 - `guides/{빌드}_이벤트타입별_데이터가이드.md`: 빌드 담당 이벤트를 타입별로 정리. 복제형 이벤트(레퍼런스 행을 ID 치환)는 여기 방법대로 작업한다.
 - `ck-eventsheet-maker`: 복제가 안 되는 신규 타입 이벤트의 구조 제안 구글 시트를 정비한다. 규칙은 `references/structure_rules.md`, 변경 이력은 `references/feedback_log.md`.
 - `ck-eventdata-maker`: 복제형 이벤트의 가데이터를 `ck-patch-data-5/protobuf/<날짜_시각>_이벤트파일/`에 `<원본명>_clude.xlsx` 사본으로 만든다(원본 미수정, 노랑=작업 행·시트탭, 분홍+굵게=임시 ID, 수식 셀 유지, `<날짜_시각>_작업브리핑.xlsx`). 밸런스(보상) 시트가 있으면 복제 계획 위에 시트 값을 덮어쓴다(`sheet_apply.py`, 없는 ID·REQ는 지어내지 않고 기존 값을 분홍으로). 파이프라인 스크립트는 `scripts/`.
