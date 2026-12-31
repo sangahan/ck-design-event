@@ -15,7 +15,7 @@ description: 쿠키런 킹덤 복제형 이벤트(작년/지난 빌드 이벤트
 4. **작업 브리핑.** 같은 폴더에 `<YYYYMMDD_HHMM>_작업브리핑.xlsx`를 만든다.
    - 시트 `작업내역`: 이벤트명, 파일, 시트, 추가한 엑셀 행 번호 범위, 행 수, ID, 기존 행 수정 내역.
    - 시트 `임시ID_주의사항`: 임시 ID 요약(임시값 → 교체할 실보상), 주의사항(확정 사항, 미구현·보류, 확인 권장, 신규 리소스 키, ID 충돌 재확인 대상), 임시 ID 셀 전체 위치.
-5. **ID가 "있다"는 것은 `origin/develop`에 머지돼 있다는 뜻이다** (2026-12-23 추가). 작업 전에 `git fetch` 후 `origin/develop`의 `text/*.toml` 정의(`Id`/`GoodsId` 등)로 확인한다(`git grep ... origin/develop -- text/`). feature 브랜치에만 있는 ID(예: 2026-12 `[파우더_공용]` 계열, `feature/neon-dailydungeon-and-levelup`에만 있음)는 넣지 않는다. 원본에 넣으면 동기화 오류가 난다. 기존 값을 그대로 두고 브리핑 "보류"에 "브랜치 머지 후 교체"로 적는다. validate는 참조 ID가 있는지 검사하지 않으므로, 쓰고 나서 바뀐 줄의 ID가 모두 `origin/develop`에 정의돼 있는지 따로 확인한다.
+5. **ID가 "있다"는 것은 `origin/develop`에 머지돼 있다는 뜻이다** (2026-12-23 추가). 작업 전에 `git fetch` 후 `origin/develop`의 `text/*.toml` 정의(`Id`/`GoodsId` 등)로 확인한다(`git grep ... origin/develop -- text/`). feature 브랜치에만 있는 ID는 넣지 않는다. 원본에 넣으면 동기화 오류가 난다. 기존 값을 그대로 두고 브리핑 "보류"에 "브랜치 머지 후 교체"로 적는다. validate는 참조 ID가 있는지 검사하지 않으므로, 쓰고 나서 바뀐 줄의 ID가 모두 `origin/develop`에 정의돼 있는지 따로 확인한다.
 6. **보상 칸 수는 기획서 형태를 따른다** (2026-12-23 추가). 미션에 보상을 넣거나 바꾸기 전에 이벤트 Figma 기획서에서 그 미션 UI에 보상을 몇 종까지 표시하는지 확인한다(예: 출석 이벤트는 일차마다 1종). 데이터 칸이 쉼표로 여러 개를 받더라도 기획서가 1종이면 **추가하지 말고 교체**한다. 기획서에서 확인하지 못하면 같은 이벤트·선례 행의 보상 종 수를 따르고, 늘려야 하면 사용자에게 확인한다. 보상을 바꾸면 밸런스 시트에도 같은 값을 맞춘다(사용자가 시트 갱신을 요청한 경우).
 
 7. **미션 문구의 요구치는 `{n}` 인자로 쓴다** (2026-12-28 추가). `MissionDescription`(CustomEvent·CustomGroupEvent), `RequirementDescription`(EventTaskInfo)에 요구 카운트를 숫자로 박지 않는다(예: `킹덤 아레나 10회 참여하기` → `킹덤 아레나 {0}회 참여하기`). `n`은 Requirement 값 리스트(`EventMissionClearRequirementValues` / `RequirementValues`)를 0부터 센 번호다. 미션 카운트를 바꿔도 번역키를 다시 만들 필요가 없어 밸런스 수정이 쉬워진다.
