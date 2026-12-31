@@ -119,7 +119,7 @@ https://docs.google.com/spreadsheets/d/1UXglVu9NZqQed0x5_G74BjfM4Sw5uSQQATlkNRFo
 8. **보고**: 폴더 경로, 파일 목록, 이벤트별 추가 행, 임시 ID 목록(빠짐없이), 검증 결과, 브리핑 위치를 사용자에게 알린다.
 
 ## Excel COM 함정
-- **수식 셀은 값으로 덮어쓰지 않는다 (2026-12-07 사용자 지적).** 표 열에 수식이 있으면(`SplitBinaryName = [@Id]`, `#제목`·`#시작일` VLOOKUP, 확률 열 등) 원본 행을 복사할 때 따라온 수식을 그대로 둔다. 계산 결과가 계획값과 달라 보여도 값을 쓰지 않는다. `writer2.py`는 원본 셀에 `HasFormula`가 있으면 건너뛰고 `formula_keep`에 기대값을 기록한다. `recalc.py`는 재계산한 뒤 덤프에 나가는 열의 결과를 기대값과 비교하고, 불일치는 `formula_mismatch`로 보고한다. 불일치가 있으면 수식을 지우지 말고 원인(참조 대상 행 누락 등)을 고친다. 기존 행 수정(modify) 대상이 수식 셀이면 멈춘다.
+- **수식 셀은 값으로 덮어쓰지 않는다 (2026-12-07 사용자 확정).** 표 열에 수식이 있으면(`SplitBinaryName = [@Id]`, `#제목`·`#시작일` VLOOKUP, 확률 열 등) 원본 행을 복사할 때 따라온 수식을 그대로 둔다. 계산 결과가 계획값과 달라 보여도 값을 쓰지 않는다. `writer2.py`는 원본 셀에 `HasFormula`가 있으면 건너뛰고 `formula_keep`에 기대값을 기록한다. `recalc.py`는 재계산한 뒤 덤프에 나가는 열의 결과를 기대값과 비교하고, 불일치는 `formula_mismatch`로 보고한다. 불일치가 있으면 수식을 지우지 말고 원인(참조 대상 행 누락 등)을 고친다. 기존 행 수정(modify) 대상이 수식 셀이면 멈춘다.
 - 많은 시트가 `[#This Row]` 수식이 있는 표(ListObject)다. 표가 추가 블록 바로 윗행에서 끝날 때만 표를 추가 행까지 늘린다. 표 밖 내용이 있는 시트(GachaShopData.GachaSelectedPickup)를 흡수하지 않게 한다.
 - 3행 헤더에 뒤 공백이 있을 수 있다(EventInfo `UsedItemIdForTopUI `). strip해서 찾는다.
 - 날짜처럼 보이는 문자열은 셀 서식을 `@`로 바꾼 뒤 넣는다. 추가 행 숫자가 날짜 서식을 물려받으면(1 → 1900-01-01) 원본 행의 `NumberFormatLocal`로 되돌린다. 한국어 Excel 일반 서식은 `G/표준`.
